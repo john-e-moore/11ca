@@ -4,6 +4,12 @@ import { projects } from "@/lib/projects";
 
 export const metadata = { title: "Gallery | 11 Chair Avenue" };
 
+const statusOrder = { available: 0, sold: 1 };
+const galleryProjects = [...projects].sort(
+  (a, b) => statusOrder[a.status] - statusOrder[b.status] ||
+    a.title.localeCompare(b.title, "en"),
+);
+
 export default function Gallery() {
   return (
     <div className="space-y-6">
@@ -12,7 +18,7 @@ export default function Gallery() {
         Click a project to see more images.
       </p>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
+        {galleryProjects.map((project) => (
           <Link
             key={project.slug}
             href={`/gallery/${project.slug}`}
