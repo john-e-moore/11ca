@@ -1,20 +1,27 @@
 import "@/styles/globals.css";
 import { Navbar } from "@/components/Navbar";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "11 Chair Avenue | Custom Upholstery",
-  description: "Hand‑crafted chair upholstery by a passionate artisan.",
+  title: {
+    default: "11 Chair Avenue | Custom Chair Upholstery",
+    template: "%s | 11 Chair Avenue",
+  },
+  description: "Explore custom chair upholstery by Kristen of 11 Chair Avenue.",
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col font-sans antialiased bg-gray-50">
+      <body>
         <Navbar />
-        <main className="flex-1 container mx-auto px-4 py-6">{children}</main>
-        <footer className="w-full border-t py-4 text-center text-sm text-gray-500">
-          © {new Date().getFullYear()} 11 Chair Avenue. All rights reserved.
+        <main>{children}</main>
+        <footer className="site-footer">
+          <div className="shell">© {new Date().getFullYear()} 11 Chair Avenue</div>
         </footer>
       </body>
     </html>
