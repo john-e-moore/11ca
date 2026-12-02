@@ -4,13 +4,10 @@ import { projects } from "@/lib/projects";
 
 type Project = (typeof projects)[number];
 
-function galleryOrder(project: Project) {
-  if (project.slug === "dining-set") return 0;
-  return project.status === "available" ? 1 : 2;
-}
+const statusOrder = { available: 0, sold: 1 };
 
 const [featuredProject, spotlightProject, ...remainingProjects] = [...projects].sort(
-  (a, b) => galleryOrder(a) - galleryOrder(b) ||
+  (a, b) => statusOrder[a.status] - statusOrder[b.status] ||
     a.title.localeCompare(b.title, "en"),
 );
 
