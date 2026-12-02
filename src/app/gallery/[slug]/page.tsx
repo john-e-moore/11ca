@@ -21,15 +21,16 @@ export default async function ProjectPage({
       <h1 className="text-3xl font-bold">{project.title}</h1>
       <p className="text-gray-600">{project.description}</p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {project.images.map((src, i) => (
+      <div className="grid items-start gap-6 sm:grid-cols-2">
+        {project.images.map((image) => (
           <Image
-            key={i}
-            src={src}
-            alt={`${project.title} image ${i + 1}`}
-            width={800}
-            height={600}
-            className="rounded-xl object-cover"
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(min-width: 640px) 50vw, 100vw"
+            className="h-auto w-full rounded-xl"
           />
         ))}
       </div>
