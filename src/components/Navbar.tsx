@@ -1,38 +1,33 @@
-"use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+
+const quoteHref = "mailto:mrs.moore531@gmail.com";
 
 export function Navbar() {
-  const pathname = usePathname();
-  const link = (href: string, label: string) => (
-    <Link
-      href={href}
-      className={cn(
-        "px-3 py-2 rounded-md text-sm font-medium transition-colors",
-        pathname === href
-          ? "bg-gray-900 text-white"
-          : "text-gray-700 hover:bg-gray-200"
-      )}
-    >
-      {label}
-    </Link>
-  );
-
   return (
-    <nav className="w-full border-b bg-white">
-      <div className="container mx-auto flex items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center space-x-2">
-          <Image src="/images/chair-avenue-logo.png" alt="" width={48} height={40} />
-          <span className="text-lg font-semibold">11 Chair Avenue</span>
-        </Link>
-        <div className="flex space-x-2">
-          {link("/", "Home")}
-          {link("/about", "About")}
-          {link("/gallery", "Gallery")}
-        </div>
+    <>
+      <header className="site-header">
+        <nav className="shell site-nav" aria-label="Main navigation">
+          <Link href="/" className="brand">
+            <Image
+              src="/images/chair-avenue-logo.png"
+              alt=""
+              width={54}
+              height={45}
+              unoptimized
+            />
+            <span>11 Chair Avenue</span>
+          </Link>
+          <a href={quoteHref} className="quote-button desktop-quote">
+            Request a Quote
+          </a>
+        </nav>
+      </header>
+      <div className="mobile-quote-bar">
+        <a href={quoteHref} className="quote-button">
+          Request a Quote
+        </a>
       </div>
-    </nav>
+    </>
   );
 }
