@@ -1,39 +1,59 @@
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import { projects } from '@/lib/projects';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CopyProjectLink } from "@/components/CopyProjectLink";
+import { projects } from "@/lib/projects";
 
-export async function generateStaticParams() {
-  return projects.map(p => ({ slug: p.slug }));
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+function getProject(slug: string) {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return project;
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
 
-  const project = projects.find(p => p.slug === slug);
-  if (!project) notFound();
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+
+  return { title: project.title, description: project.description };
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">{project.title}</h1>
-      <p className="text-gray-600">{project.description}</p>
+    <article className="shell project-page">
+      <Link href="/" className="text-link gallery-return">Back to gallery</Link>
+      <div className="project-intro">
+        <div>
+          <h1>{project.title}</h1>
+          <p>{project.description}</p>
+        </div>
+        <CopyProjectLink />
+      </div>
 
-      <div className="grid items-start gap-6 sm:grid-cols-2">
-        {project.images.map((image) => (
+      <div className="project-photos">
+        {project.images.map((image, index) => (
           <Image
             key={image.src}
             src={image.src}
             alt={image.alt}
             width={image.width}
             height={image.height}
-            sizes="(min-width: 640px) 50vw, 100vw"
-            className="h-auto w-full rounded-xl"
+            sizes="(min-width: 80rem) 605px, (min-width: 48rem) 50vw, 100vw"
+            loading={index === 0 ? "eager" : undefined}
           />
         ))}
       </div>
-    </div>
+    </article>
   );
 }
