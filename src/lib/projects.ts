@@ -27,14 +27,14 @@ export const projects: Project[] = [
   },
   {
     slug: "princess-chair",
-    title: "Princess Chair",
+    title: "Princess",
     description: "Chair made for my niece that she calls her 'princess chair'.",
     status: "sold",
     images: [
-      { src: "/images/projects/princess-chair/princess1.png", alt: "Princess Chair, first view", width: 505, height: 637 },
-      { src: "/images/projects/princess-chair/princess2.png", alt: "Princess Chair, second view", width: 1527, height: 1922 },
-      { src: "/images/projects/princess-chair/princess3.png", alt: "Princess Chair, third view", width: 1527, height: 1928 },
-      { src: "/images/projects/princess-chair/princess4.png", alt: "Princess Chair, fourth view", width: 1530, height: 1922 },
+      { src: "/images/projects/princess-chair/princess1.png", alt: "Princess, first view", width: 505, height: 637 },
+      { src: "/images/projects/princess-chair/princess2.png", alt: "Princess, second view", width: 1527, height: 1922 },
+      { src: "/images/projects/princess-chair/princess3.png", alt: "Princess, third view", width: 1527, height: 1928 },
+      { src: "/images/projects/princess-chair/princess4.png", alt: "Princess, fourth view", width: 1530, height: 1922 },
     ],
   },
   {
