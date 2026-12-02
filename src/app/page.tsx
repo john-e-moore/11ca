@@ -4,11 +4,10 @@ export default function Home() {
   return (
     <section className="flex flex-col items-center text-center space-y-6">
       <Image
-        src="/images/logo.png"
+        src="/images/chair-avenue-logo.png"
         alt="11 Chair Avenue Logo"
-        width={120}
-        height={120}
-        className="rounded-full"
+        width={200}
+        height={167}
       />
       <h1 className="text-4xl font-bold">
         Custom Chair Upholstery
